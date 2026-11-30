@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE personal portfolio, an engineer's calling card: confident, exact, industrial
-   IDEA a hot-strip mill and its inspection certificate: the career reads like a rolled product
-   PICTURE a strip passing four roll stands, its grains shrinking at every pass (her thesis, drawn)
+/* VOICE personal portfolio, an engineer's calling card: confident, exact, materials-lab
+   IDEA a materials lab: EBSD micrograph, periodic table, rolled strip; the career reads like a specimen
+   PICTURE EBSD orientation map in the hero, grains refined in the rolling band, skills as element tiles
    COLOUR white / near-black ground, graphite ink, hot vermilion strip, cool steel grey bands
    TYPE Sofia Sans Condensed 800 for display, Instrument Sans for text
    LAYOUT laptop: name and facts across the top, mill full width below; phone: stacked */
@@ -30,19 +30,28 @@ a{color:inherit}
 .band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
-.mono{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--hot);color:#111;font:800 18px "Sofia Sans Condensed",sans-serif}
+.mono{position:relative;display:grid;place-items:center;width:46px;height:46px;border:2px solid var(--ink);border-radius:4px;font:800 22px "Sofia Sans Condensed",sans-serif}
+.mono small{position:absolute;top:1px;left:4px;font:600 10px "Instrument Sans",sans-serif}
 nav .links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}
 nav .links a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
 nav .links a:hover,nav .links a:focus-visible{color:var(--hotink)}
-.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 56px;align-items:end;padding-bottom:28px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"t f" "x f";gap:20px 56px;align-items:start}
+.h-t{grid-area:t;align-self:end}.h-x{grid-area:x}.ebsd{grid-area:f;margin:0;align-self:stretch;display:flex;flex-direction:column}
+.ebsd .fig{flex:1;min-height:340px;border-radius:6px 6px 0 0;overflow:hidden;background:#222}
+.ebsd figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;background:#111;color:#eee;font-size:13px;padding:9px 12px;border-radius:0 0 6px 6px}
+.sb{display:inline-flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}.sb i{display:block;width:64px;height:5px;background:#fff}
+.ipf{display:inline-flex;gap:10px;margin-left:auto;white-space:nowrap}.ipf span{display:inline-flex;align-items:center;gap:5px}.ipf i{width:11px;height:11px;border-radius:2px;display:block}
 .role{font-size:20px;color:var(--mute);margin-top:12px}
 .lede{font-size:17px;max-width:62ch}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:20px;margin-top:20px}
-.facts b{display:block;font:800 clamp(30px,3.6vw,42px)/1 "Sofia Sans Condensed",sans-serif;color:var(--hotink)}
-.facts span{font-size:14px;color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
+.facts div{position:relative;border:1.5px solid var(--ink);border-radius:4px;padding:22px 12px 10px}
+.facts small{position:absolute;top:5px;left:9px;font-size:12px;font-weight:600;color:var(--mute)}
+.facts b{display:block;font:800 clamp(30px,3.4vw,40px)/1 "Sofia Sans Condensed",sans-serif;color:var(--hotink)}
+.facts span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
 .status{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-weight:600;font-size:15px}
 .status i{width:10px;height:10px;border-radius:50%;background:#1fae5b}
-.fig{position:relative;height:clamp(260px,30vw,360px)}
+.millband .fig{position:relative;height:clamp(260px,30vw,360px)}
+.fig{position:relative}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .millband{background:var(--band);border-block:1px solid var(--line);padding:18px 0 8px}
 .cap{font-size:14px;color:var(--mute);padding:4px max(5vw,16px) 0;max-width:1240px;margin:0 auto}
@@ -68,10 +77,17 @@ svg text{font:600 14px "Instrument Sans",sans-serif;fill:var(--ink);paint-order:
 .job ul{margin:12px 0 0;padding-left:20px;max-width:72ch}
 .job li{margin:6px 0}
 .skills{background:var(--band)}
-.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
-.sk h3{font-size:22px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:-8px 0 20px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:7px}.legend i{width:14px;height:14px;border-radius:3px;display:block;border:1px solid var(--line)}
+.pt{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;margin-bottom:40px}
+.el{position:relative;aspect-ratio:1/1.05;border-radius:4px;padding:6px 8px;display:flex;flex-direction:column;justify-content:flex-end;color:#141414;border:1px solid rgba(0,0,0,.12);transition:transform .15s}
+.el:hover{transform:translateY(-3px)}
+.el small{position:absolute;top:5px;left:8px;font-size:12px;font-weight:600}
+.el b{font:800 34px/1 "Sofia Sans Condensed",sans-serif;margin-bottom:auto;margin-top:20px}
+.el span{font-size:12.5px;line-height:1.25}
+.f1{background:#ffb39a}.f2{background:#b9cff7}.f3{background:#b6e3c3}.f4{background:#f6d58e}.f5{background:#d7d3cc}
+.sk2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
+.sk2 h3{font-size:22px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
 .lang{display:grid;gap:10px}
 .lang div{display:grid;grid-template-columns:7em minmax(0,1fr) 4.5em;align-items:center;gap:12px;font-size:15px}
 .lang .m{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
@@ -95,39 +111,44 @@ svg text{font:600 14px "Instrument Sans",sans-serif;fill:var(--ink);paint-order:
 .contact .ways small{display:block;font-size:14px;opacity:.75}
 footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute)}
 @media(max-width:900px){.proj{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:720px){.hero,.contact .wrap{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}.sk,.edu{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "f" "x"}.ebsd .fig{min-height:240px}.contact .wrap{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}.sk2,.edu{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pt{grid-template-columns:repeat(3,minmax(0,1fr))}.el b{font-size:28px}.el span{font-size:12px}}
 @media(max-width:600px){.proj{grid-template-columns:minmax(0,1fr)}.tl .row,.tl .axis{grid-template-columns:7.5em minmax(0,1fr)}.tl .lab{font-size:13px}nav .links{margin-left:0;width:100%}}
 </style>
 </head>
 <body>
 <nav aria-label="Main">
   <div class="wrap">
-    <span class="mono" aria-hidden="true">ST</span>
+    <span class="mono" aria-hidden="true"><small>26</small>St</span>
     <strong>Sheetal Shaji Thomas</strong>
     <div class="links"><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
   </div>
 </nav>
 
-<header class="band" style="padding-bottom:0">
+<header class="band">
   <div class="wrap hero">
-    <div>
+    <div class="h-t">
       <h1>Sheetal Shaji Thomas</h1>
       <p class="role">Metallurgical &amp; materials engineer · Duisburg, Germany</p>
     </div>
-    <div>
-      <p class="lede">I connect how steel is processed to how it behaves. My background is pilot-scale hot rolling at thyssenkrupp Steel, failure analysis at Vitesco Technologies, and quality work in refractory production.</p>
+    <figure class="ebsd">
+      <div class="fig"><svg id="ebsd" role="img" aria-label="Illustrative EBSD orientation map of a polycrystalline steel, grains coloured by crystal orientation"></svg></div>
+      <figcaption><span class="sb"><i></i>50 µm</span><span>EBSD orientation map, illustrative</span><span class="ipf"><span><i style="background:#e8302a"></i>001</span><span><i style="background:#2fbf4a"></i>101</span><span><i style="background:#2f62e8"></i>111</span></span></figcaption>
+    </figure>
+    <div class="h-x">
+      <p class="lede">I connect how steel is processed to how its microstructure forms and how it performs. My background is pilot-scale hot rolling at thyssenkrupp Steel, failure analysis at Vitesco Technologies, and quality work in refractory production.</p>
       <p class="status"><i aria-hidden="true"></i>Open to steel R&amp;D, process development and materials roles</p>
+      <div class="facts">
+        <div><small>Degree</small><b>M.Sc.</b><span>Metallic Materials Technology, TU Freiberg</span></div>
+        <div><small>Industries</small><b>3</b><span>steel, automotive, refractories</span></div>
+        <div><small>Thesis</small><b>2</b><span>steel grades in pilot rolling trials</span></div>
+        <div><small>Languages</small><b>4</b><span>English C1, German B1</span></div>
+      </div>
     </div>
-  </div>
-  <div class="wrap facts">
-    <div><b>M.Sc.</b><span>Metallic Materials Technology, TU Freiberg</span></div>
-    <div><b>3</b><span>industry roles: steel, automotive, refractories</span></div>
-    <div><b>2</b><span>steel grades in pilot rolling trials</span></div>
-    <div><b>4</b><span>languages, English C1, German B1</span></div>
   </div>
 </header>
 
-<section class="millband" aria-label="Thesis illustration" style="margin-top:32px">
+<section class="millband" aria-label="Thesis illustration" style="margin-top:0">
   <div class="fig"><svg id="mill" role="img" aria-label="A steel strip passing through roll stands; its grain structure becomes finer after each pass"></svg></div>
   <p class="cap">Thesis in one picture: thermomechanical rolling refines grain size pass by pass to reproduce industrial properties at pilot scale.</p>
 </section>
@@ -142,8 +163,10 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute)}
 
 <section class="band skills" id="skills">
   <div class="wrap">
-    <h2>Skills</h2>
-    <div class="sk" id="sk"></div>
+    <h2>Periodic table of skills</h2>
+    <div class="legend"><span><i class="f1"></i>Metallurgy</span><span><i class="f2"></i>Characterization &amp; testing</span><span><i class="f3"></i>Quality &amp; failure analysis</span><span><i class="f4"></i>Process development</span><span><i class="f5"></i>Software</span></div>
+    <div class="pt" id="pt"></div>
+    <div class="sk2"><div><h3>Languages</h3><div class="lang" id="lang"></div></div><div><h3>Certifications &amp; awards</h3><p>Welding Metallurgy certification, IIT Roorkee (2019).<br>Principal's and Manager's Honors Award (2018–2020).<br>Review paper on green corrosion inhibitors for mild steel, IRJET (2020).</p></div></div>
   </div>
 </section>
 
@@ -207,16 +230,16 @@ const yrs=[2017,2019,2021,2023,2025];
 document.getElementById('tl').innerHTML=spans.map(s=>`<div class="row"><div class="lab">${esc(s.l)}</div><div class="track"><div class="bar ${s.k}" style="left:${pc(s.a)}%;width:${(pc(s.b)-pc(s.a)).toFixed(2)}%" title="${esc(s.l)}"></div></div></div>`).join('')+
  `<div class="axis"><span>Filled: work · outline: study</span><div style="position:relative;height:18px">${yrs.map(y=>`<span style="position:absolute;left:${pc(y)}%;transform:translateX(-50%)">${y}</span>`).join('')}</div></div>`;
 
-const skills=[
- ["Metallurgy",["Steel & ferrous metallurgy","Heat treatment","Thermomechanical processing","Hot rolling","Welding metallurgy","Microstructure development","Alloy properties"]],
- ["Characterization & testing",["Metallography","Sample preparation","Light microscopy","SEM/EDX","OES spectral analysis","Hardness: Vickers, Rockwell, Brinell","Tensile, impact, bend testing"]],
- ["Quality & failure analysis",["Testing to DIN EN ISO","Root-cause analysis","NDT: VT, PT, RT, MT","UT, ET (theory)","First-article inspection","Material qualification","QC/QA","Lean Six Sigma"]],
- ["Process development",["Pilot-scale trial design","Process optimization","Process–microstructure–property correlation","Technology transfer to production"]],
- ["Software",["Steelytics Workbench","JMatPro","IBA Analyzer","Excel","PowerPoint","Data analysis"]]
+const els=[
+ [1,"Fe","Steel & ferrous metallurgy"],[1,"Ht","Heat treatment"],[1,"Tm","Thermo&shy;mechanical processing"],[1,"Hr","Hot rolling"],[1,"Wm","Welding metallurgy"],[1,"Ms","Microstructure development"],[1,"Ap","Alloy properties"],
+ [2,"Mg","Metallography"],[2,"Sp","Sample preparation"],[2,"Lm","Light microscopy"],[2,"Se","SEM / EDX"],[2,"Oe","OES spectral analysis"],[2,"Hv","Hardness HV, HRC, HB"],[2,"Mt","Tensile, impact, bend tests"],
+ [3,"Iso","Testing to DIN EN ISO"],[3,"Rc","Root-cause analysis"],[3,"Nd","NDT: VT, PT, RT, MT"],[3,"Ut","UT, ET (theory)"],[3,"Fa","First-article inspection"],[3,"Mq","Material qualification"],[3,"Qa","QC / QA"],[3,"Ls","Lean Six Sigma"],
+ [4,"Pt","Pilot-scale trial design"],[4,"Po","Process optimization"],[4,"Pm","Process–structure–property"],[4,"Tt","Technology transfer"],
+ [5,"Sw","Steelytics Workbench"],[5,"Jm","JMatPro"],[5,"Ib","IBA Analyzer"],[5,"Xl","Excel"],[5,"Pp","PowerPoint"],[5,"Da","Data analysis"]
 ];
+document.getElementById('pt').innerHTML=els.map(([f,s,n],i)=>`<div class="el f${f}"><small>${i+1}</small><b>${esc(s)}</b><span>${n}</span></div>`).join('');
 const langs=[["English","C1",85],["German","B1",50],["Hindi","Fluent",90],["Malayalam","Native",100]];
-document.getElementById('sk').innerHTML=skills.map(([h,c])=>`<div><h3>${esc(h)}</h3><div class="chips">${c.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('')+
- `<div><h3>Languages</h3><div class="lang">${langs.map(([n,l,v])=>`<div><span>${esc(n)}</span><span class="m"><i style="width:${v}%"></i></span><em>${esc(l)}</em></div>`).join('')}</div></div>`;
+document.getElementById('lang').innerHTML=langs.map(([n,l,v])=>`<div><span>${esc(n)}</span><span class="m"><i style="width:${v}%"></i></span><em>${esc(l)}</em></div>`).join('');
 
 const proj=[
  {tag:"Thesis",t:"Pilot-scale rolling that matches the mill",d:"Thermomechanical rolling strategies on two steel grades, validated against industrial product properties.",tools:"Pilot mill · IBA Analyzer · mechanical testing · LOM"},
@@ -280,6 +303,22 @@ const draw=()=>{
  s.innerHTML=g+shadow+strip+rolls+spray+labs+gl;
 };
 const ro=new ResizeObserver(draw);ro.observe(s);
+const e=document.getElementById('ebsd');
+const drawE=()=>{
+ const W=e.clientWidth,H=e.clientHeight;if(!W||!H||!(window.d3&&d3.Delaunay))return;
+ let sd=11;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
+ const n=Math.round(W*H/1500),pts=[];
+ for(let i=0;i<n;i++)pts.push([rn()*W,rn()*H]);
+ const v=d3.Delaunay.from(pts).voronoi([0,0,W,H]);
+ const cells=pts.map((p,i)=>{let a=rn()**3,b=rn()**3,c=rn()**3;const ax=Math.max(a,b,c);a/=ax;b/=ax;c/=ax;
+  const col=`rgb(${Math.round(232*a+47*b+47*c)},${Math.round(48*a+191*b+98*c)},${Math.round(42*a+74*b+232*c)})`;
+  const k=Math.max(...[232*a+47*b+47*c,48*a+191*b+98*c,42*a+74*b+232*c])/255;
+  const r=x=>Math.min(255,Math.round(x/k));
+  const cc=`rgb(${r(232*a+47*b+47*c)},${r(48*a+191*b+98*c)},${r(42*a+74*b+232*c)})`;
+  return `<path d="${v.renderCell(i)}" fill="${cc}"/>`}).join('');
+ e.innerHTML=`<g stroke="#111" stroke-width="1.2" stroke-linejoin="round">${cells}</g>`;
+};
+const roE=new ResizeObserver(drawE);roE.observe(e);
 document.fonts&&document.fonts.ready.then(draw);
 }
 </script>
